@@ -1,0 +1,27 @@
+﻿# Keep the Render API origin awake.
+#
+# The private repository cannot start GitHub-hosted runners on the current
+# GitHub plan, so this workflow lives in the public marketing-site repository.
+# Public repositories get free standard runners. The Render free web service
+# sleeps after inactivity; a request every five minutes keeps the first login
+# after an idle period fast.
+name: keep-alive
+
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ping the API health endpoint and the app
+        run: |
+          curl --fail --silent --show-error --max-time 120 --retry 3 --retry-delay 20 \
+            https://api.cryptoversehq.com/api/health -o /dev/null
+          echo "api ok"
+          curl --fail --silent --show-error --max-time 120 --retry 3 --retry-delay 20 \
+            https://app.cryptoversehq.com/ -o /dev/null
+          echo "app ok"
