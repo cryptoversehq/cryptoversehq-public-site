@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none">
+  <defs>
+    <linearGradient id="cvGold" x1="12" y1="12" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFD700"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="48" height="48" rx="12" fill="#0A1929"/>
+  <circle cx="24" cy="24" r="11.5" fill="url(#cvGold)"/>
+  <path d="M19 19.5 L19 28.5" stroke="#0A1929" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M23 19.5 L27.5 24 L23 28.5" stroke="#0A1929" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

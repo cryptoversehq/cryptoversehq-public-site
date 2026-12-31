@@ -1,0 +1,7 @@
+# SPA fallback for Cloudflare Pages.
+#
+# The app routes on the client (/login, /dashboard, /path...). Pages serves a file or a 404
+# unless told otherwise, so every unknown path is answered with index.html and the router takes
+# over. /api is left alone: it belongs to the Render web service, not to the static site.
+/api/*  https://api.cryptoversehq.com/api/:splat  200
+/*      /index.html                               200

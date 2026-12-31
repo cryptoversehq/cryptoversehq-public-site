@@ -1,0 +1,53 @@
+{
+  "id": "/",
+  "name": "CryptoVerseHQ",
+  "short_name": "CryptoVerseHQ",
+  "description": "AI-powered crypto learning, a risk-free simulator and VEGA, your AI assistant.",
+  "lang": "en",
+  "dir": "auto",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#0A1929",
+  "theme_color": "#0A1929",
+  "categories": ["finance", "education"],
+  "prefer_related_applications": false,
+  "screenshots": [
+    {
+      "src": "/screenshots/login-wide.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Sign in to CryptoVerseHQ"
+    },
+    {
+      "src": "/screenshots/login-narrow.png",
+      "sizes": "390x844",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "CryptoVerseHQ on a phone"
+    }
+  ],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

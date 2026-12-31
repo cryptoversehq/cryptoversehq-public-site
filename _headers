@@ -1,0 +1,30 @@
+# Cache policy for the deployed site.
+#
+# WHY THIS FILE EXISTS
+#
+#   The origin (Render) served every asset with `cache-control: public, max-age=0,
+#   s-maxage=300`: browsers never cached a hashed file, and Cloudflare had to ask the
+#   origin again every five minutes. When that origin is slow or asleep, those
+#   re-fetches time out and a visitor gets a white screen - the HTML arrived but the
+#   JS/CSS behind it did not.
+#
+#   Vite writes content-hashed names into /assets, so those files can be cached forever:
+#   a new build produces new names. The HTML must never be cached, or a deploy would be
+#   invisible for the length of the TTL.
+#
+# ORDER MATTERS
+#
+#   Cloudflare applies every matching rule and the LAST value of a header wins. The
+#   generic rule comes first so HTML stays revalidated; the /assets rule comes last so
+#   the immutable policy is what the browser and the edge actually receive. With the
+#   rules the other way round, assets inherited `s-maxage=60` and the edge re-asked the
+#   origin every minute - a slow first byte on every revisit for no benefit.
+
+/*
+  Cache-Control: public, max-age=0, s-maxage=60, stale-while-revalidate=86400, stale-if-error=86400
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  X-Frame-Options: SAMEORIGIN
+
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable, s-maxage=31536000
